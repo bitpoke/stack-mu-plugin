@@ -63,6 +63,12 @@
       "matchPackageNames": ["!roots/wordpress", "!roots/wordpress-no-content"]
     },
     {
+      "description": "Stay on the MySQL 8.x series",
+      "matchPackageNames": ["mysql"],
+      "matchDatasources": ["docker"],
+      "allowedVersions": "<9"
+    },
+    {
       "description": "WordPress core tests support PHPUnit up to 9.6",
       "matchPackageNames": ["phpunit/phpunit"],
       "allowedVersions": "<10"
