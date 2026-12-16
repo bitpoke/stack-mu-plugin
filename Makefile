@@ -1,8 +1,14 @@
 include common.Makefile
 
-WORDPRESS_DEVELOP_REF ?= $(shell hack/wp-version-to-develop-ref.php)
+# WordPress version to test against. Defaults to the version installed by
+# composer for development, but any released version can be used, e.g.
+# `make test WORDPRESS_VERSION=7.1.5`.
+WORDPRESS_VERSION ?=
 
-WORDPRESS_FILES := $(shell find web/wp -type f)
+# wordpress-develop tag providing the test suite (X.Y becomes X.Y.0).
+WORDPRESS_DEVELOP_REF := $(shell hack/wp-version-to-develop-ref.php $(WORDPRESS_VERSION))
+# wordpress.org release providing the WordPress core under test (X.Y.0 becomes X.Y).
+WORDPRESS_RELEASE := $(patsubst %.0,%,$(WORDPRESS_DEVELOP_REF))
 
 PHPUNIT ?= $(PWD)/hack/php-noxdebug $(PWD)/vendor/bin/phpunit
 PHPCS ?= $(PWD)/hack/php-noxdebug $(PWD)/vendor/bin/phpcs
@@ -55,17 +61,22 @@ wordpress-develop/build/wp-content/object-cache.php: src/object-cache.php wordpr
 	mkdir -p "$@"
 
 .build/cache/wordpress-develop-%.tar.gz: .build/var/WORDPRESS_DEVELOP_REF | .build/cache
-	curl -sL -o "$@" "https://github.com/WordPress/wordpress-develop/archive/$*.tar.gz"
+	curl -fsSL -o "$@" "https://github.com/WordPress/wordpress-develop/archive/$*.tar.gz"
+
+.build/cache/wordpress-$(WORDPRESS_RELEASE).tar.gz: .build/var/WORDPRESS_RELEASE | .build/cache
+	curl -fsSL -o "$@" "https://wordpress.org/wordpress-$(WORDPRESS_RELEASE).tar.gz"
+	echo "$$(curl -fsSL https://wordpress.org/wordpress-$(WORDPRESS_RELEASE).tar.gz.sha1)  $@" | sha1sum -c -
 
 wordpress-develop: .build/var/WORDPRESS_DEVELOP_REF \
+                   .build/var/WORDPRESS_RELEASE \
                    .build/cache/wordpress-develop-$(WORDPRESS_DEVELOP_REF).tar.gz \
-                   $(WORDPRESS_FILES)
+                   .build/cache/wordpress-$(WORDPRESS_RELEASE).tar.gz
 	rm -rf wordpress-develop
-	mkdir wordpress-develop
+	mkdir -p wordpress-develop/build
 	tar -zxf .build/cache/wordpress-develop-$(WORDPRESS_DEVELOP_REF).tar.gz --strip-components 1 -C wordpress-develop
-	cp -a web/wp/ wordpress-develop/build/
-	rm -rf wordpress-develop/build/wp-content
-	cp -a wordpress-develop/src/wp-content wordpress-develop/build/
+	tar -zxf .build/cache/wordpress-$(WORDPRESS_RELEASE).tar.gz --strip-components 1 -C wordpress-develop/build
+	cp -a wordpress-develop/src/wp-content/. wordpress-develop/build/wp-content/
+	grep -q "^\$$wp_version = '$(WORDPRESS_RELEASE)';" wordpress-develop/build/wp-includes/version.php
 
 .PHONY: bundle
 bundle:

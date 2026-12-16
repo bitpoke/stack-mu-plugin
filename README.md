@@ -74,14 +74,41 @@ $ wp server
 
 ### Testing
 
-Running plugin tests:
-
-```console
-$ make test-wp
-```
+Tests need a MySQL database and a memcached server. Configure them with the
+`DB_TEST_*` variables in `.env` and with `MEMCACHED_TEST_HOST`. The PHP
+`memcache` extension must be installed.
 
 Running integration tests:
 
 ```console
 $ make test-runtime
 ```
+
+Running the WordPress core test suite with the plugin loaded:
+
+```console
+$ make test-wp
+```
+
+By default the tests run against the WordPress version installed by composer,
+which is meant for development. To test any other released WordPress version,
+set `WORDPRESS_VERSION`:
+
+```console
+$ make test WORDPRESS_VERSION=7.1.5
+```
+
+The tests download the WordPress release and the matching `wordpress-develop`
+test suite into `.build/cache` and `wordpress-develop`.
+
+### Continuous integration
+
+GitHub Actions runs lint and tests on pull requests and on pushes to `main`.
+Tests run against the latest WordPress release and the previous one, on PHP 8.4
+and 8.5. Pushing a `v*` tag builds the bundle and publishes a GitHub release.
+
+[Renovate](https://docs.renovatebot.com/) keeps dependencies up to date and
+reports on them in the "Dependency Dashboard" issue. When a new WordPress minor
+version is released, Renovate bumps the `current` version in
+`.github/workflows/test.yml`. Move `previous` to the former `current` line in
+the same pull request.

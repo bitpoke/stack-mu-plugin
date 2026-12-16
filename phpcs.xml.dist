@@ -4,9 +4,9 @@
 
     <rule ref="PSR2">
         <exclude-pattern>./src/object-cache.php</exclude-pattern>
+        <exclude-pattern>./src/mu-plugin.php</exclude-pattern>
 
         <exclude-pattern>/node_modules/*</exclude-pattern>
-        <exclude-pattern>/drone/src/github.com/presslabs/stack-mu-plugin/vendor/*</exclude-pattern>
         <exclude-pattern>/hack/*</exclude-pattern>
         <exclude-pattern>/web/*</exclude-pattern>
         <exclude-pattern>/wordpress/*</exclude-pattern>
@@ -37,7 +37,6 @@
 
     <!-- Directories and third party library exclusions -->
     <exclude-pattern>/node_modules/*</exclude-pattern>
-    <exclude-pattern>/drone/src/github.com/presslabs/stack-mu-plugin/vendor/*</exclude-pattern>
     <exclude-pattern>/hack/*</exclude-pattern>
     <exclude-pattern>/web/*</exclude-pattern>
     <exclude-pattern>/wordpress/*</exclude-pattern>

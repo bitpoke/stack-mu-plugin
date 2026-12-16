@@ -1,0 +1,71 @@
+{
+  // Renovate configuration schema
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": [
+    "config:recommended",
+    "helpers:pinGitHubActionDigests",
+    "customManagers:githubActionsVersions"
+  ],
+  "dependencyDashboard": true,
+  "labels": ["renovate"],
+  "ignorePaths": ["src/Stack/NginxHelper/**"],
+  "customManagers": [
+    {
+      // WordPress versions in the test matrix, annotated with `# renovate:` comments
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/test\\.yml$/"],
+      "matchStrings": [
+        "# renovate: datasource=(?<datasource>\\S+) depName=(?<depName>\\S+) packageName=(?<packageName>\\S+)\\s+- \"(?<currentValue>[^\"]+)\""
+      ]
+    }
+  ],
+  "packageRules": [
+    {
+      "description": "Update WordPress core, the test matrix and the dev install together",
+      "groupName": "WordPress",
+      "matchPackageNames": [
+        "roots/wordpress",
+        "roots/wordpress-no-content",
+        "wordpress-current",
+        "wordpress-previous"
+      ]
+    },
+    {
+      "description": "The previous WordPress line only gets patch updates; a human moves it when a new minor lands",
+      "matchDepNames": ["wordpress-previous"],
+      "matchUpdateTypes": ["major", "minor"],
+      "enabled": false
+    },
+    {
+      "description": "Keep GitHub Actions updates in a single PR",
+      "groupName": "GitHub Actions",
+      "matchManagers": ["github-actions"]
+    },
+    {
+      "description": "Keep CI service images (MySQL, memcached) in a single PR",
+      "groupName": "CI service images",
+      "matchManagers": ["github-actions"],
+      "matchDatasources": ["docker"]
+    },
+    {
+      "description": "Group composer runtime dependencies",
+      "groupName": "composer dependencies",
+      "matchManagers": ["composer"],
+      "matchDepTypes": ["require"],
+      "matchUpdateTypes": ["minor", "patch"]
+    },
+    {
+      "description": "Group composer dev dependencies",
+      "groupName": "composer dev dependencies",
+      "matchManagers": ["composer"],
+      "matchDepTypes": ["require-dev"],
+      "matchUpdateTypes": ["minor", "patch"],
+      "matchPackageNames": ["!roots/wordpress", "!roots/wordpress-no-content"]
+    },
+    {
+      "description": "WordPress core tests support PHPUnit up to 9.6",
+      "matchPackageNames": ["phpunit/phpunit"],
+      "allowedVersions": "<10"
+    }
+  ]
+}

@@ -65,8 +65,14 @@ class MonitoringUnitTest extends TestCase
         $output = $mr->render();
         $this->assertStringContainsString('php_info{version=', $output);
         $this->assertStringContainsString('wp_requests{request_type="request_type"} 1', $output);
-        $this->assertStringContainsString('wp_page_generation_time_bucket{request_type="request_type",le="1"} 0', $output);
-        $this->assertStringContainsString('wp_page_generation_time_bucket{request_type="request_type",le="2.5"} 1', $output);
+        $this->assertStringContainsString(
+            'wp_page_generation_time_bucket{request_type="request_type",le="1"} 0',
+            $output
+        );
+        $this->assertStringContainsString(
+            'wp_page_generation_time_bucket{request_type="request_type",le="2.5"} 1',
+            $output
+        );
         $this->assertStringContainsString('wpdb_slow_query_treshold 4', $output);
     }
 

@@ -1,52 +1,39 @@
-<phpunit
-    bootstrap="wordpress-develop/tests/phpunit/includes/bootstrap.php"
-    backupGlobals="false"
-    colors="true"
-    beStrictAboutTestsThatDoNotTestAnything="true"
->
-    <testsuites>
-        <!-- Default test suite to run all tests -->
-        <testsuite name="bitpoke-stack-mu-plugin">
-            <directory suffix=".php">tests</directory>
-        </testsuite>
-    </testsuites>
-
-    <php>
-        <const name="WP_RUN_CORE_TESTS" value="1" />
-        <const name="STACK_RUN_CORE_TESTS" value="1" />
-    </php>
-
-    <listeners>
-        <listener class="JohnKary\PHPUnit\Listener\SpeedTrapListener">
-            <arguments>
-                <array>
-                    <element key="slowThreshold">
-                        <integer>150</integer>
-                    </element>
-                </array>
-            </arguments>
-        </listener>
-    </listeners>
-
-    <filter>
-        <whitelist addUncoveredFilesFromWhitelist="true">
-            <directory suffix=".php">src</directory>
-            <exclude>
-                <file>/drone/src/wordpress-develop/tests/phpunit/tests/image/functions.php</file>
-
-                <file>wordpress-develop/tests/phpunit/tests/image/functions.php</file>
-                <file>./wordpress-develop/tests/phpunit/tests/image/functions.php</file>
-
-                <file>tests/image/functions.php</file>
-                <file>./tests/image/functions.php</file>
-
-
-                <file>image/functions.php</file>
-                <file>./image/functions.php</file>
-
-                <file>functions.php</file>
-                <file>./functions.php</file>
-            </exclude>
-        </whitelist>
-    </filter>
+<?xml version="1.0"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" bootstrap="wordpress-develop/tests/phpunit/includes/bootstrap.php" backupGlobals="false" colors="true" beStrictAboutTestsThatDoNotTestAnything="true" xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/9.3/phpunit.xsd">
+  <coverage includeUncoveredFiles="true">
+    <include>
+      <directory suffix=".php">src</directory>
+    </include>
+    <exclude>
+      <file>wordpress-develop/tests/phpunit/tests/image/functions.php</file>
+      <file>./wordpress-develop/tests/phpunit/tests/image/functions.php</file>
+      <file>tests/image/functions.php</file>
+      <file>./tests/image/functions.php</file>
+      <file>image/functions.php</file>
+      <file>./image/functions.php</file>
+      <file>functions.php</file>
+      <file>./functions.php</file>
+    </exclude>
+  </coverage>
+  <testsuites>
+    <!-- Default test suite to run all tests -->
+    <testsuite name="bitpoke-stack-mu-plugin">
+      <directory suffix=".php">tests</directory>
+    </testsuite>
+  </testsuites>
+  <php>
+    <const name="WP_RUN_CORE_TESTS" value="1"/>
+    <const name="STACK_RUN_CORE_TESTS" value="1"/>
+  </php>
+  <listeners>
+    <listener class="JohnKary\PHPUnit\Listener\SpeedTrapListener">
+      <arguments>
+        <array>
+          <element key="slowThreshold">
+            <integer>150</integer>
+          </element>
+        </array>
+      </arguments>
+    </listener>
+  </listeners>
 </phpunit>
