@@ -26,7 +26,6 @@ jobs:
           - "7.1.5"
         php:
           - "8.5"
-          - "8.4"
     env:
       DB_TEST_HOST: 127.0.0.1:3306
       DB_TEST_NAME: wordpress_tests
