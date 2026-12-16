@@ -140,7 +140,7 @@ class StreamWrapper
      * @param BlobStore $client
      * @param string $protocol
      */
-    public function __construct(string $protocol = null)
+    public function __construct(?string $protocol = null)
     {
         $this->debug = apply_filters('stack_filesystem_debug', false);
         $this->protocol = $protocol ?: self::DEFAULT_PROTOCOL;
@@ -180,7 +180,7 @@ class StreamWrapper
      *
      * @return  bool    true if success, false if failure
      */
-    public static function register(BlobStore $client, string $protocol = null)
+    public static function register(BlobStore $client, ?string $protocol = null)
     {
         $protocol = $protocol ?: self::DEFAULT_PROTOCOL;
 
@@ -487,7 +487,10 @@ class StreamWrapper
         );
 
         if ($this->is_dir($path)) {
-            $this->debug && error_log('### '. __METHOD__ . '(' . var_export(func_get_args(), true) . ') -> DIR: ' . var_export($stats, true));
+            $this->debug && error_log(
+                '### ' . __METHOD__ . '(' . var_export(func_get_args(), true) . ') -> DIR: '
+                . var_export($stats, true)
+            );
             return $stats;
         }
 
@@ -503,7 +506,10 @@ class StreamWrapper
             $stats[9]  = $stats['mtime'] = (int) $info['mtime'];
             $stats[10] = $stats['ctime'] = (int) $info['mtime'];
 
-            $this->debug && error_log('### '. __METHOD__ . '(' . var_export(func_get_args(), true) . ') -> FILE: ' . var_export($stats, true));
+            $this->debug && error_log(
+                '### ' . __METHOD__ . '(' . var_export(func_get_args(), true) . ') -> FILE: '
+                . var_export($stats, true)
+            );
             return $stats;
         } catch (\Stack\BlobStore\Exceptions\NotFound $e) {
             return false;

@@ -1,0 +1,81 @@
+name: Tests
+
+# Reusable (called by main.yml) and runnable by hand.
+# Tests run against the latest WordPress release and the one before it.
+# When a new WordPress minor is released, Renovate bumps `current`; move
+# `previous` to the former `current` line in the same PR.
+on:
+  workflow_call:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: WordPress ${{ matrix.wordpress }} on PHP ${{ matrix.php }}
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        wordpress:
+          # renovate: datasource=packagist depName=wordpress-current packageName=roots/wordpress
+          - "7.2"
+          # renovate: datasource=packagist depName=wordpress-previous packageName=roots/wordpress
+          - "7.1.5"
+        php:
+          - "8.5"
+          - "8.4"
+    env:
+      DB_TEST_HOST: 127.0.0.1:3306
+      DB_TEST_NAME: wordpress_tests
+      DB_TEST_USER: wordpress
+      DB_TEST_PASSWORD: not-so-secure-but-good-for-ci
+      MEMCACHED_TEST_HOST: 127.0.0.1:11211
+      WORDPRESS_VERSION: ${{ matrix.wordpress }}
+    services:
+      database:
+        image: mysql:8.4
+        env:
+          MYSQL_DATABASE: wordpress_tests
+          MYSQL_USER: wordpress
+          MYSQL_PASSWORD: not-so-secure-but-good-for-ci
+          MYSQL_ROOT_PASSWORD: insecure-root-password-but-good-for-ci
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd "mysqladmin ping -h 127.0.0.1 -uroot -pinsecure-root-password-but-good-for-ci"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+      memcache:
+        image: memcached:1.6-alpine
+        ports:
+          - 11211:11211
+    steps:
+      - name: Clone the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: memcache, mysqli, gd, imagick, intl, zip, exif, bcmath
+          tools: composer
+          coverage: none
+
+      - name: Install dependencies
+        run: composer install --prefer-dist --no-progress
+
+      - name: Cache WordPress downloads
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .build/cache
+          key: wordpress-${{ matrix.wordpress }}
+          restore-keys: wordpress-
+
+      - name: Run runtime tests
+        run: make test-runtime
+
+      - name: Run WordPress tests
+        run: make test-wp
