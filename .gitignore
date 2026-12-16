@@ -10,4 +10,4 @@ stack-mu-plugin.tar.gz
 .build
 .env
 
-bin/
+bin/.phpunit.result.cache
