@@ -24,3 +24,6 @@ jobs:
 
   test:
     uses: ./.github/workflows/test.yml
+    permissions:
+      contents: read
+      id-token: write

@@ -84,6 +84,14 @@ Running integration tests:
 $ make test-runtime
 ```
 
+To also run the Google Cloud Storage tests, sign in with
+`gcloud auth application-default login` and set `STACK_TEST_GCS_BUCKET` to a
+bucket you can write to:
+
+```console
+$ STACK_TEST_GCS_BUCKET=my-test-bucket make test-runtime
+```
+
 Running the WordPress core test suite with the plugin loaded:
 
 ```console
