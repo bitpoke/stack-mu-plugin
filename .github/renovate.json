@@ -6,7 +6,9 @@
     "helpers:pinGitHubActionDigests",
     "customManagers:githubActionsVersions"
   ],
-  "dependencyDashboard": true,
+  "dependencyDashboard": {
+    "enabled": true
+  },
   "labels": ["renovate"],
   "ignorePaths": ["src/Stack/NginxHelper/**"],
   "customManagers": [
