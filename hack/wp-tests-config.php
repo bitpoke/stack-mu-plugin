@@ -32,7 +32,7 @@ Config::define('WP_DEFAULT_THEME', env('WP_DEFAULT_THEME') ?: 'default');
 $tempfile=tempnam(sys_get_temp_dir(),'');
 unlink($tempfile);
 mkdir($tempfile);
-register_shutdown_function(function() use ($tempfile) { `rm -rf "$tempfile"`; });
+register_shutdown_function(function() use ($tempfile) { shell_exec('rm -rf ' . escapeshellarg($tempfile)); });
 
 Config::define('STACK_MEDIA_BUCKET', "file://$tempfile");
 
@@ -67,7 +67,6 @@ Config::define('DB_CHARSET', 'utf8mb4');
 Config::define('DB_COLLATE', '');
 $table_prefix = env('DB_TEST_PREFIX') ?: 'wptests_';
 
-Config::define('MEMCACHED_HOST', env('MEMCACHED_TEST_HOST') ?: 'localhost');
 Config::define('UPLOADS_FTP_HOST', env('UPLOADS_FTP_TEST_HOST') ?: 'localhost');
 
 Config::define('WP_TESTS_DOMAIN', env('WP_TESTS_DOMAIN') ?: 'example.org');

@@ -44,7 +44,7 @@
       "matchManagers": ["github-actions"]
     },
     {
-      "description": "Keep CI service images (MySQL, memcached) in a single PR",
+      "description": "Keep CI service images (MySQL) in a single PR",
       "groupName": "CI service images",
       "matchManagers": ["github-actions"],
       "matchDatasources": ["docker"]

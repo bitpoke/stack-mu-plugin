@@ -34,11 +34,6 @@ class Config
         self::defineFromEnv("STACK_MEDIA_PATH", env('MEDIA_PATH') ?: $relUploadsDir, '/');
         self::defineFromEnv("STACK_MEDIA_BUCKET", env('MEDIA_BUCKET') ?: "file://" . $uploads['basedir']);
 
-        self::defineFromEnv("DOBJECT_CACHE_PRELOAD", false);
-
-        self::defineFromEnv("MEMCACHED_HOST", "");
-        self::defineFromEnv("MEMCACHED_DISCOVERY_HOST", "");
-
         self::defineFromEnv("STACK_PAGE_CACHE_ENABLED", false);
         self::defineFromEnv("STACK_PAGE_CACHE_AUTOMATIC_PLUGIN_ON_OFF", true);
         self::defineFromEnv("STACK_PAGE_CACHE_BACKEND", "");
