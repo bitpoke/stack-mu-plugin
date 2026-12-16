@@ -6,7 +6,6 @@ It provides integration for the [Bitpoke Stack](https://www.bitpoke.io/stack)
 functionalities with WordPress and WooCommerce, such as:
 
 * uploading and serving media files from object storage systems, currently with Google Cloud Storage
-* object-cache implementation on top of memcached
 * offloading assets to a CDN
 * unified handling of logs to stderr, by default
 * handling of duplicate, incompatible dependencies through [Jetpack Autoloader](https://github.com/Automattic/jetpack-autoloader)
@@ -33,15 +32,6 @@ folder.
 
 ```console
 $ cp wp-content/mu-plugins/stack-mu-plugin/stack-mu-plugin.php wp-content/mu-plugins/
-```
-
-### WordPress Object Cache
-
-In order to use the custom object cache, you'll need to copy it into the root of
-`WP_CONTENT_DIR` (usually `wp-content`).
-
-```console
-$ cp wp-content/mu-plugins/stack-mu-plugin/src/object-cache.php wp-content/
 ```
 
 ### Enable and use a CDN for static files
@@ -74,9 +64,8 @@ $ wp server
 
 ### Testing
 
-Tests need a MySQL database and a memcached server. Configure them with the
-`DB_TEST_*` variables in `.env` and with `MEMCACHED_TEST_HOST`. The PHP
-`memcache` extension must be installed.
+Tests need a MySQL database. Configure it with the `DB_TEST_*` variables in
+`.env`.
 
 Running integration tests:
 

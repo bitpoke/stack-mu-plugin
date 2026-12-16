@@ -6,4 +6,3 @@ phpunit.xml*         export-ignore
 /hack                export-ignore
 /tests               export-ignore
 stack-mu-plugin.php  export-subst
-src/object-cache.php export-subst

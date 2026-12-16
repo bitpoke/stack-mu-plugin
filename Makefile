@@ -13,7 +13,7 @@ WORDPRESS_RELEASE := $(patsubst %.0,%,$(WORDPRESS_DEVELOP_REF))
 PHPUNIT ?= $(PWD)/hack/php-noxdebug $(PWD)/vendor/bin/phpunit
 PHPCS ?= $(PWD)/hack/php-noxdebug $(PWD)/vendor/bin/phpcs
 
-SKIPPED_TESTS := $(shell paste -s -d'|' hack/skip-wp-tests)
+SKIPPED_TESTS := $(shell sed -e 's/[[:space:]]*\#.*$$//' -e '/^[[:space:]]*$$/d' hack/skip-wp-tests | paste -s -d'|')
 
 GIT_VERSION := $(shell git describe --dirty --always --tags --abbrev=7 | sed 's/-/./2' | sed 's/-/./2' )
 
@@ -43,7 +43,6 @@ test-wp: setup-wordpress-develop
 
 .PHONY: setup-wordpress-develop
 setup-wordpress-develop: wordpress-develop \
-                         wordpress-develop/build/wp-content/object-cache.php \
                          wordpress-develop/build/wp-content/mu-plugins/stack-mu-plugin.php \
                          wordpress-develop/wp-tests-config.php
 
@@ -52,9 +51,6 @@ wordpress-develop/build/wp-content/mu-plugins/stack-mu-plugin.php:
 	ln -sf ../../../../stack-mu-plugin.php $@
 
 wordpress-develop/wp-tests-config.php: hack/wp-tests-config.php wordpress-develop
-	cp $< $@
-
-wordpress-develop/build/wp-content/object-cache.php: src/object-cache.php wordpress-develop
 	cp $< $@
 
 .build/cache:

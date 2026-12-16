@@ -3,7 +3,6 @@
     <description>Apply PSR-2 Coding Standards</description>
 
     <rule ref="PSR2">
-        <exclude-pattern>./src/object-cache.php</exclude-pattern>
         <exclude-pattern>./src/mu-plugin.php</exclude-pattern>
 
         <exclude-pattern>/node_modules/*</exclude-pattern>
@@ -11,13 +10,9 @@
         <exclude-pattern>/web/*</exclude-pattern>
         <exclude-pattern>/wordpress/*</exclude-pattern>
         <exclude-pattern>/wordpress-develop/*</exclude-pattern>
-
-        <exclude-pattern>/tests/object-cache.php</exclude-pattern>
     </rule>
 
     <rule ref="PSR1.Methods.CamelCapsMethodName.NotCamelCaps">
-        <exclude-pattern>./src/Stack/ObjectCache.php</exclude-pattern>
-        <exclude-pattern>./src/Stack/ObjectCache/*</exclude-pattern>
         <exclude-pattern>./src/Stack/MediaFilesystem/StreamWrapper.php</exclude-pattern>
     </rule>
 
@@ -41,6 +36,4 @@
     <exclude-pattern>/web/*</exclude-pattern>
     <exclude-pattern>/wordpress/*</exclude-pattern>
     <exclude-pattern>/wordpress-develop/*</exclude-pattern>
-
-    <exclude-pattern>/tests/object-cache.php</exclude-pattern>
 </ruleset>
