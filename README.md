@@ -101,8 +101,8 @@ test suite into `.build/cache` and `wordpress-develop`.
 ### Continuous integration
 
 GitHub Actions runs lint and tests on pull requests and on pushes to `main`.
-Tests run against the latest WordPress release and the previous one, on PHP 8.4
-and 8.5. Pushing a `v*` tag builds the bundle and publishes a GitHub release.
+Tests run against the latest WordPress release and the previous one, on PHP 8.5.
+Pushing a `v*` tag builds the bundle and publishes a GitHub release.
 
 [Renovate](https://docs.renovatebot.com/) keeps dependencies up to date and
 reports on them in the "Dependency Dashboard" issue. When a new WordPress minor
